@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Email confermata — SpesaApp</title>
+  <style>
+    :root{--bg:#f8fafc;--fg:#0f172a;--card:#ffffff;--brand:#2563eb;--accent:#f97316}
+    *{box-sizing:border-box}
+    body{font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;
+         display:grid;place-items:center;min-height:100svh;margin:0;background:var(--bg);color:var(--fg)}
+    .card{background:var(--card);padding:28px 32px;border-radius:16px;
+          box-shadow:0 10px 25px rgba(2,6,23,.08);text-align:center;max-width:560px}
+    .logo{width:96px;height:96px;border-radius:50%;border:4px solid var(--accent);
+          display:grid;place-items:center;margin:0 auto 14px auto;font-weight:800;font-size:28px;color:var(--brand)}
+    h1{font-size:1.6rem;margin:6px 0 8px}
+    p{margin:0 0 18px;line-height:1.5}
+    .btn{display:inline-block;padding:10px 16px;border-radius:10px;text-decoration:none;background:var(--brand);color:#fff}
+    .muted{opacity:.75;font-size:.95rem}
+    footer{margin-top:16px;font-size:.85rem;opacity:.6}
+  </style>
+</head>
+<body>
+  <main class="card" id="box">
+    <div class="logo" aria-hidden="true">MM</div>
+    <h1>Mail confermata ✅</h1>
+    <p>Ora puoi accedere all’applicazione.</p>
+    <p class="muted" id="hint" hidden></p>
+    <a class="btn" id="cta" href="#">Chiudi</a>
+    <footer>Mattia Mineni • SpesaApp</footer>
+  </main>
+  <script>
+    // Se c'è ?redirect=, mostra pulsante e fai redirect automatico
+    const url = new URL(location.href);
+    const target = url.searchParams.get("redirect");
+    const cta = document.getElementById("cta");
+    const hint = document.getElementById("hint");
+    if (target) {
+      cta.href = target;
+      cta.textContent = "Vai all'app";
+      hint.hidden = false;
+      hint.textContent = "Tra poco verrai reindirizzato automaticamente…";
+      setTimeout(() => location.href = target, 1200);
+    } else {
+      cta.addEventListener('click', (e) => { e.preventDefault(); window.close(); });
+    }
+  </script>
+</body>
+</html>
